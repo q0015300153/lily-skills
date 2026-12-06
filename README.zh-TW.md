@@ -1,6 +1,6 @@
 # Lily Skill Suite — Light Instruction Library for You,Palantir Foundry 專用
 
-9 個小型 Claude Code Skills,涵蓋 Foundry 專案的完整生命週期——規劃、狀態、建置、資料品質、程式碼審查、UI、測試、獨立複查與文件。每個 Skill 均為自包含設計,可獨立使用,執行階段不存在跨 Skill 的依賴關係。
+9 個小型 Agent Skills,涵蓋 Foundry 專案的完整生命週期——規劃、狀態、建置、資料品質、程式碼審查、UI、測試、獨立複查與文件。每個 Skill 均為自包含設計,可獨立使用,執行階段不存在跨 Skill 的依賴關係。
 
 [English](./README.md) | **繁體中文**
 
@@ -9,7 +9,7 @@
 ## 使用前提
 
 - 適用於 AI FDE 環境
-- 已安裝 [Claude Code](https://claude.ai/code) CLI
+- 支援 Skills 的 AI coding agent（例如 [Claude Code](https://claude.ai/code)）與 Node.js（用於 `npx`）
 - 具備 Palantir Foundry 環境(用於實際部署所生成的資源)
 - 對 Foundry 基本概念有基礎認識(Dataset、Object Type、Action Type、Workshop 等)
 
@@ -20,10 +20,10 @@
 **安裝或更新——一行指令，不會問任何問題**（隨時再執行一次即可更新到最新版）：
 
 ```bash
-npx skills add github:q0015300153/lily-skills -g -a claude-code -s '*' -y
+npx skills add github:q0015300153/lily-skills -g -s '*' -y
 ```
 
-為 Claude Code 安裝全部 Skill（`-g` 使用者層級、`-y` 免確認）。
+為本機偵測到的 AI agent（Claude Code、Codex、Cursor 等）安裝全部 Skill（`-g` 使用者層級、`-y` 免確認）。
 
 **分步操作**:
 

@@ -1,6 +1,6 @@
 # Lily Skill Suite — Light Instruction Library for You, for Palantir Foundry
 
-9 small Claude Code Skills covering the Foundry project lifecycle — planning, status, build, data quality, code review, UI, testing, independent checking and documentation. Each skill is self-contained and can be used independently, with no cross-skill dependencies at runtime.
+9 small Agent Skills covering the Foundry project lifecycle — planning, status, build, data quality, code review, UI, testing, independent checking and documentation. Each skill is self-contained and can be used independently, with no cross-skill dependencies at runtime.
 
 **English** | [繁體中文](./README.zh-TW.md)
 
@@ -9,7 +9,7 @@
 ## Prerequisites
 
 - For use in AI FDE environments
-- [Claude Code](https://claude.ai/code) CLI installed
+- An AI coding agent that supports Skills (e.g. [Claude Code](https://claude.ai/code)) and Node.js for `npx`
 - A Palantir Foundry environment (for actually deploying generated artifacts)
 - Basic familiarity with Foundry concepts (Datasets, Object Types, Action Types, Workshop, etc.)
 
@@ -20,10 +20,10 @@
 **Install or update — one line, no questions asked** (run it again any time to get the latest version):
 
 ```bash
-npx skills add github:q0015300153/lily-skills -g -a claude-code -s '*' -y
+npx skills add github:q0015300153/lily-skills -g -s '*' -y
 ```
 
-Installs every skill for Claude Code, user-level (`-g`), without prompts (`-y`).
+Installs every skill for the AI agents detected on your machine (Claude Code, Codex, Cursor, …), user-level (`-g`), without prompts (`-y`).
 
 **Step by step**:
 
