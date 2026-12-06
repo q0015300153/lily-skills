@@ -97,7 +97,8 @@ git clone https://github.com/q0015300153/lily-skills.git
 
 ```mermaid
 flowchart TD
-    S["Status<br/>現在進行到哪?"] --> P["Plan<br/>要做什麼?"]
+    S0["Docs<br/>說明專案"] --> S["Status<br/>現在進行到哪?"]
+    S --> P["Plan<br/>要做什麼?"]
     P --> B["Build<br/>動手做"]
 
     B --> D["Data<br/>資料乾淨且安全嗎?"]
@@ -136,12 +137,17 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    S["Status<br/>哪個部分壞了?"] -->|資料| D["Data"]
-    S -->|程式碼| R["Review"]
-    S -->|畫面| U["UI"]
-    D --> T["Test<br/>確認已修好"]
-    R --> T
-    U --> T
+    S["Status<br/>分流:哪個部分壞了?"] -->|太模糊| P["Plan<br/>釐清症狀"]
+    P --> S
+    S -->|資料| D["Data<br/>找出根本原因"]
+    S -->|程式碼| R["Review<br/>找出根本原因"]
+    S -->|畫面| U["UI<br/>找出根本原因"]
+    D --> G{"需要重建嗎?"}
+    R --> G
+    U --> G
+    G -->|需要| B["Build<br/>重建,記錄起因"]
+    G -->|否,原地修正| T["Test<br/>回歸測試"]
+    B --> T
     T --> O["Docs<br/>記錄壞了什麼、為什麼"]
 ```
 

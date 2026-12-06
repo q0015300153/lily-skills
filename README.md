@@ -97,7 +97,8 @@ Then paste the content of any `skills/<skill-name>/SKILL.md` into your Foundry A
 
 ```mermaid
 flowchart TD
-    S["Status<br/>Where are we?"] --> P["Plan<br/>What do we build?"]
+    S0["Docs<br/>Explain the project"] --> S["Status<br/>Where are we?"]
+    S --> P["Plan<br/>What do we build?"]
     P --> B["Build<br/>Build it"]
 
     B --> D["Data<br/>Is the data clean and safe?"]
@@ -136,12 +137,17 @@ Not sure where to start? Use `lily-status`.
 
 ```mermaid
 flowchart TD
-    S["Status<br/>Which part is broken?"] -->|Data| D["Data"]
-    S -->|Code| R["Review"]
-    S -->|Screen| U["UI"]
-    D --> T["Test<br/>Confirm the fix"]
-    R --> T
-    U --> T
+    S["Status<br/>Triage: which part is broken?"] -->|Too ambiguous| P["Plan<br/>Clarify the symptom"]
+    P --> S
+    S -->|Data| D["Data<br/>Diagnose root cause"]
+    S -->|Code| R["Review<br/>Diagnose root cause"]
+    S -->|Screen| U["UI<br/>Diagnose root cause"]
+    D --> G{"Rebuild needed?"}
+    R --> G
+    U --> G
+    G -->|Yes| B["Build<br/>Rebuild, record the origin"]
+    G -->|No, in-place fix| T["Test<br/>Regression test"]
+    B --> T
     T --> O["Docs<br/>Record what broke and why"]
 ```
 
