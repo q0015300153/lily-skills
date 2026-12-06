@@ -1,0 +1,30 @@
+{
+  "name": "lily-skills",
+  "version": "1.0.0",
+  "description": "Lily Skills — 9 small, plainly named Claude Code Skills for Palantir Foundry projects",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/q0015300153/lily-skills.git"
+  },
+  "homepage": "https://github.com/q0015300153/lily-skills#readme",
+  "bugs": {
+    "url": "https://github.com/q0015300153/lily-skills/issues"
+  },
+  "keywords": [
+    "claude-code",
+    "skills",
+    "palantir",
+    "foundry",
+    "aip",
+    "ontology",
+    "workshop",
+    "osdk"
+  ],
+  "files": [
+    "skills/"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
