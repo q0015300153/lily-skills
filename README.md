@@ -1,6 +1,6 @@
-# Lily Skills — Simple Helpers for Palantir Foundry
+# Lily Skill Suite — Light Instruction Library for You, for Palantir Foundry
 
-9 small Claude Code Skills for a Palantir Foundry project: plan, build, check, test and document. Each skill does one job, has a name that says what it does, and is short enough to read in a minute. Each one works on its own.
+9 small Claude Code Skills covering the Foundry project lifecycle — planning, status, build, data quality, code review, UI, testing, independent checking and documentation. Each skill is self-contained and can be used independently, with no cross-skill dependencies at runtime.
 
 **English** | [繁體中文](./README.zh-TW.md)
 
@@ -10,8 +10,8 @@
 
 - For use in AI FDE environments
 - [Claude Code](https://claude.ai/code) CLI installed
-- A Palantir Foundry environment
-- Basic familiarity with Foundry (you know what a dataset and an Object Type are)
+- A Palantir Foundry environment (for actually deploying generated artifacts)
+- Basic familiarity with Foundry concepts (Datasets, Object Types, Action Types, Workshop, etc.)
 
 ---
 
@@ -51,7 +51,7 @@ npx skills update lily-skills
 npx skills remove lily-skills
 ```
 
-**Alternative — manual clone:**
+**Alternative — manual clone** (if you prefer to manage the files yourself):
 
 ```bash
 git clone https://github.com/q0015300153/lily-skills.git
@@ -77,7 +77,23 @@ Then paste the content of any `skills/<skill-name>/SKILL.md` into your Foundry A
 
 ---
 
-## Which one do I use?
+## Where each skill writes
+
+| Skill | Writes to |
+|---|---|
+| `lily-build` | Datasets, transforms, Ontology, functions, actions and apps → a branch |
+| `lily-data` | Data checks → a branch |
+| `lily-review` | Small fixes → a branch |
+| `lily-ui` | Workshop, Slate and OSDK screens → a branch |
+| `lily-test` | Tests → the repository |
+| `lily-check` | Fixes → the branch · the ready / not-yet verdict → the reply |
+| `lily-docs` | Documents, diagrams and bug records → where the team will find them |
+| `lily-plan` | Nothing directly — the agreed plan stays in the reply |
+| `lily-status` | Nothing — read-only |
+
+---
+
+## Lifecycle Flow
 
 ```mermaid
 flowchart TD
@@ -96,13 +112,27 @@ flowchart TD
     T --> O["Docs<br/>Write it down"]
 ```
 
-Not sure where to start? Use `lily-status`.
+---
 
-Want it built and double-checked in one go? Use `lily-check`: it runs build → independent check → fix by itself, and tells you whether the result is ready.
+## Harnessed Workflow
+
+`lily-check` runs one fixed loop with independent checks built in, so you open work that has already been judged.
+
+```mermaid
+flowchart LR
+    C["Contract<br/>what 'done' means"] --> W["Work<br/>build on a branch"]
+    W --> J["Judges<br/>fresh helper agents, read-only"]
+    J --> R{"Rule<br/>verify each finding"}
+    R -->|confirmed| X["Fix"]
+    X --> J
+    R -->|nothing left| V["Verdict<br/>ready or not yet"]
+```
+
+Not sure where to start? Use `lily-status`.
 
 ---
 
-## When something breaks
+## Debug Workflow
 
 ```mermaid
 flowchart TD
@@ -117,7 +147,7 @@ flowchart TD
 
 ---
 
-## How every skill behaves
+## Design Principles
 
 - **Looks first.** It reads the real project before it says or changes anything. It never answers from memory.
 - **Looks things up.** The skills carry no Foundry manual. When the AI needs to know how a feature works, it checks Palantir's official docs or the platform itself — and says "not verified" instead of guessing.

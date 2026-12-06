@@ -1,17 +1,17 @@
-# Lily Skills — Palantir Foundry 的簡單小幫手
+# Lily Skill Suite — Light Instruction Library for You,Palantir Foundry 專用
 
-9 個小型 Claude Code Skills,涵蓋 Palantir Foundry 專案的規劃、建置、檢查、測試與文件。每個 skill 只做一件事,名稱一看就懂,內容一分鐘內讀得完,而且都能單獨使用。
+9 個小型 Claude Code Skills,涵蓋 Foundry 專案的完整生命週期——規劃、狀態、建置、資料品質、程式碼審查、UI、測試、獨立複查與文件。每個 Skill 均為自包含設計,可獨立使用,執行階段不存在跨 Skill 的依賴關係。
 
 [English](./README.md) | **繁體中文**
 
 ---
 
-## 前置需求
+## 使用前提
 
 - 適用於 AI FDE 環境
 - 已安裝 [Claude Code](https://claude.ai/code) CLI
-- 一個 Palantir Foundry 環境
-- 對 Foundry 有基本認識(知道 dataset 與 Object Type 是什麼)
+- 具備 Palantir Foundry 環境(用於實際部署所生成的資源)
+- 對 Foundry 基本概念有基礎認識(Dataset、Object Type、Action Type、Workshop 等)
 
 ---
 
@@ -77,7 +77,23 @@ git clone https://github.com/q0015300153/lily-skills.git
 
 ---
 
-## 我該用哪一個?
+## 每個 Skill 寫入的位置
+
+| Skill | 寫入位置 |
+|---|---|
+| `lily-build` | dataset、transform、Ontology、function、action 與應用程式 → branch |
+| `lily-data` | 資料檢查 → branch |
+| `lily-review` | 小幅修正 → branch |
+| `lily-ui` | Workshop、Slate 與 OSDK 畫面 → branch |
+| `lily-test` | 測試 → repository |
+| `lily-check` | 修正 → branch · 可以了/還不行的結論 → 回覆 |
+| `lily-docs` | 文件、圖表與 bug 紀錄 → 團隊找得到的地方 |
+| `lily-plan` | 不直接寫入 — 雙方同意的計畫留在回覆中 |
+| `lily-status` | 無 — 唯讀 |
+
+---
+
+## 生命週期流程
 
 ```mermaid
 flowchart TD
@@ -96,13 +112,27 @@ flowchart TD
     T --> O["Docs<br/>寫下來"]
 ```
 
-不知道從哪開始?用 `lily-status`。
+---
 
-想一次完成「建置 → 獨立複查 → 修正」?用 `lily-check`:它會自己跑完整個流程,再告訴你成果是否可以了。
+## 自動把關流程(Harnessed Workflow)
+
+`lily-check` 跑一個固定迴圈,內建獨立複查,你打開的是已經被審過的成果。
+
+```mermaid
+flowchart LR
+    C["Contract<br/>「完成」的定義"] --> W["Work<br/>在 branch 上建置"]
+    W --> J["Judges<br/>全新幫手 agent,唯讀"]
+    J --> R{"Rule<br/>逐項查證"}
+    R -->|確認有問題| X["修正"]
+    X --> J
+    R -->|沒有剩下的| V["Verdict<br/>可以了或還不行"]
+```
+
+不知道從哪開始?用 `lily-status`。
 
 ---
 
-## 東西壞掉的時候
+## Debug 工作流
 
 ```mermaid
 flowchart TD
@@ -117,7 +147,7 @@ flowchart TD
 
 ---
 
-## 每個 skill 的共同行為
+## 設計原則
 
 - **先看再說。** 先讀真實的專案,才發言或動手修改,絕不憑記憶回答。
 - **需要時自己查。** Skill 裡沒有塞 Foundry 手冊。AI 需要知道某個功能怎麼運作時,會去查 Palantir 官方文件或平台本身;查不到就說「未驗證」,不會亂猜。
