@@ -7,12 +7,12 @@ description: |
 
 # lily-build
 
-**Job:** build the Foundry resources the request needs.
+**Job:** build the Palantir Foundry resources the request needs. Foundry only, not ordinary software projects.
 
 ## Steps
 1. Read what already exists. Reuse it; do not build a duplicate.
 2. Small, clear request → build it. Big job (many resources, or a change to something others use) → show a short plan and wait for one "yes".
-3. Build in the order things depend on each other: data → Ontology → logic → screens. Put code in a repository. Include only the fields the request needs.
+3. Build in the order things depend on each other: data (Pipeline Builder, transforms) → Ontology (object and link types) → logic (Functions, Action Types, Automate) → screens (Workshop, Slate, OSDK). Put code in a Code Repository. Include only the fields the request needs.
 4. For anything you cannot create yourself, write the exact steps: where to click and what to set.
 5. Report what was built, what failed, and what the user must do. It is not tested yet: say so, and offer to test it.
 

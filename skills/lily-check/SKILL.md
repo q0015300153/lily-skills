@@ -7,7 +7,7 @@ description: |
 
 # lily-check
 
-**Job:** get an independent second opinion on the work, fix what it finds, and say whether it is ready.
+**Job:** get an independent second opinion on Palantir Foundry work, fix what it finds, and say whether it is ready.
 
 ## Steps
 1. Write what "done" means: a checklist of 3 to 7 items, each one you can run or read. Cannot tell what done means → ask.

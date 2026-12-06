@@ -7,13 +7,13 @@ description: |
 
 # lily-data
 
-**Job:** make sure the data is clean enough to use and safe to show.
+**Job:** make sure the data in Palantir Foundry is clean enough to use and safe to show.
 
 ## Steps
 1. Read the real schema and a sample of the data.
 2. Find the problems that matter: missing or duplicate keys, wrong types, empty or impossible values, broken links between tables. An odd value that may be valid (a negative amount may be a refund) → ask first.
-3. Write checks that stop bad data, in the transform code on a branch. Do it now; do not just offer.
-4. For a field that looks personal, financial, medical or secret: say who can see it now, who should, and how to restrict it. Too many people can see it now → say that first. Never quote a sensitive value; name the field.
+3. Write checks that stop bad data (Data Expectations or Data Health checks), in the transform code on a branch. Do it now; do not just offer.
+4. For a field that looks personal, financial, medical or secret: say who can see it now, who should, and how to restrict it (markings, row or column-level security). Too many people can see it now → say that first. Never quote a sensitive value; name the field.
 5. Give two answers: is this data OK to use? Is it OK to show? Offer to test that a restriction really works.
 
 ## Always

@@ -7,11 +7,11 @@ description: |
 
 # lily-ui
 
-**Job:** build or fix the screens people use.
+**Job:** build or fix the screens people use in Palantir Foundry: Workshop modules, Slate apps and OSDK apps. Not for ordinary web or desktop apps.
 
 ## Steps
-1. Read the screen (module or app) and the data it uses.
-2. Build everything you can yourself. Do not turn buildable work into instructions for the user.
+1. Read the screen (Workshop module, Slate or OSDK app) and what it uses: variables, object sets, Ontology objects and Actions.
+2. Build everything you can yourself: pages, widgets, variables, events, layout. Do not turn buildable work into instructions for the user. Screens read Ontology objects and write back through Actions.
 3. Make every screen handle three cases: no data, still loading, and an error.
 4. For anything you cannot create yourself, write the exact steps: where to click and what to set.
 5. Report what was built and what the user must do. It is not tested yet: say so, and offer to test it.

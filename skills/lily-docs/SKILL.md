@@ -7,7 +7,7 @@ description: |
 
 # lily-docs
 
-**Job:** explain the project and write it down so the next person understands it.
+**Job:** explain the Palantir Foundry project (pipelines, Ontology, logic, apps) and write it down so the next person understands it.
 
 ## Steps
 1. Read the live project. Document what is there now, not what was planned.

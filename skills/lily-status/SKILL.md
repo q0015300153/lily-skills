@@ -7,13 +7,13 @@ description: |
 
 # lily-status
 
-**Job:** say where the project stands and what to do next. This skill changes nothing in Foundry.
+**Job:** say where the Palantir Foundry project stands and what to do next. This skill changes nothing in Foundry.
 
 ## Steps
 1. Read the live project: resources, branches, proposals, recent builds and failures.
 2. Say what is done, what is in progress, and what is blocked or broken.
 3. Give the next steps in the order they must happen.
-4. Something is broken? Say which part the evidence points to (data, code or screen) and offer to look into it. Too little evidence → ask what happened, where, and since when.
+4. Something is broken? Say which part the evidence points to (data pipeline, logic such as Functions and Actions, or screen such as Workshop) and offer to look into it. Too little evidence → ask what happened, where, and since when.
 
 On request: list the project's resources, or point out the ones nothing uses. Recommend only; never delete.
 

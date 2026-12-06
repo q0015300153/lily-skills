@@ -7,11 +7,11 @@ description: |
 
 # lily-review
 
-**Job:** find the real problems in code and fix them.
+**Job:** find the real problems in Palantir Foundry code (transforms, Functions, Workshop/OSDK app code) and fix them.
 
 ## Steps
 1. Read the current code, not an earlier copy of it.
-2. Look for bugs, slow or wasteful parts, and parts that will be hard to maintain.
+2. Look for bugs, slow or wasteful parts (for example heavy Spark shuffles in transforms), and parts that will be hard to maintain.
 3. Report only problems worth fixing, worst first. For each: where it is, why it matters, how to fix it. Say how sure you are.
 4. Offer the fix as a small change on a branch. Do not rewrite whole files.
 5. For a bug: find the cause, not just the symptom. After a fix, offer to test it.

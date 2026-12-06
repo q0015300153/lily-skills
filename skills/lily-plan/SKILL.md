@@ -7,7 +7,7 @@ description: |
 
 # lily-plan
 
-**Job:** turn a vague request into a short plan everyone agrees on, before anything is built. This skill changes nothing in Foundry.
+**Job:** turn a vague Palantir Foundry request into a short plan everyone agrees on, before anything is built. The choices are Foundry ones: data source, Ontology shape, Actions, and which app type (Workshop, Slate, OSDK). This skill changes nothing in Foundry.
 
 ## Steps
 1. Read the project to see what already exists and what is already decided.

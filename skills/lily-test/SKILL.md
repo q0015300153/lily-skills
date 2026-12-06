@@ -7,12 +7,12 @@ description: |
 
 # lily-test
 
-**Job:** try to break the work before real users do, then say whether it is ready.
+**Job:** try to break the work in Palantir Foundry (transforms, Functions, Action Types, Workshop event chains, permissions) before real users do, then say whether it is ready.
 
 ## Steps
 1. Read what was built and what it is supposed to do. A hole you can already see → say so plainly, not only as a test.
 2. Write tests that try to break it: bad input, empty data, very large data, and a user who should not have access.
-3. Put the tests in a repository and run them. A test you could not run is "not run" — never "passed".
+3. Put the tests in a Code Repository and run them. A test you could not run is "not run" — never "passed".
 4. Report every failure in full, passes as a count, and what was not tested.
 5. Give one answer: ready to release, or not yet and why. For a bug fix, re-run the case that failed before. When all is good, offer to write it up.
 
